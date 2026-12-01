@@ -25,6 +25,9 @@ const shell: Messages['shell'] = {
 
   top: {
     connectWallet: '連接錢包',
+    faucet: '水龍頭',
+    faucetTitle: '從 signet 水龍頭領取測試 KSA',
+    faucetConnect: '先連接錢包，再領取測試 KSA',
     myWallet: '我的錢包',
     walletTitle: (account: string) => `我的錢包 · 帳戶 ${account}`,
     pending: (n: number) => `${n} 筆操作等待收錄`,

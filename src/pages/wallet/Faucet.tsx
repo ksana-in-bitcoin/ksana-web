@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useChain } from '../../app/store';
 import { toast, watchOp } from '../../app/prefs';
 import { claimFromFaucet, currentDeployment, FaucetError } from '../../app/deployment';
@@ -38,32 +38,68 @@ export function explainFaucetError(e: unknown): string {
   return e.status >= 500 ? m.down : e.message;
 }
 
-/** Asks the hosted faucet for test KSA; once it has answered, the button says so instead of inviting a second request */
-export function FaucetButton({ url, me, label, variant = 'secondary', size = 'md' }: { url: string; me: Hex; label: string; variant?: 'primary' | 'secondary'; size?: 'sm' | 'md' }) {
+export type FaucetClaim = { state: 'idle' | 'claiming' | 'claimed' | 'received'; claim: () => void };
+
+/**
+ * A request to the hosted faucet for test KSA, its answer as a toast: once it has answered, the state says so instead of inviting a
+ * second request ("claimed", or "received" for an account the faucet already paid, whose wait the toast gives)
+ */
+export function useFaucetClaim(url: string, me: Hex): FaucetClaim {
   const t = useT();
-  const [state, setState] = useState<'idle' | 'claiming' | 'claimed'>('idle');
+  const [state, setState] = useState<FaucetClaim['state']>('idle');
+  const [claimedBy, setClaimedBy] = useState(me);
+  // Another account is a fresh start
+  if (claimedBy !== me) {
+    setClaimedBy(me);
+    setState('idle');
+  }
+  const claim = () => {
+    setState('claiming');
+    claimFromFaucet(url, me)
+      .then((opId) => {
+        watchOp(opId);
+        setState('claimed');
+        toast({ tone: 'neutral', title: t.wallet.faucet.requested });
+      })
+      .catch((e: unknown) => {
+        setState(e instanceof FaucetError && e.status === 429 && /already received/i.test(e.message) ? 'received' : 'idle');
+        toast({ tone: 'warn', title: t.receive.faucetFailed, body: explainFaucetError(e) });
+      });
+  };
+  return { state, claim };
+}
+
+/** Asks the hosted faucet for test KSA; once it has answered, the button says so instead of inviting a second request */
+export function FaucetButton({
+  url,
+  me,
+  label,
+  variant = 'secondary',
+  size = 'md',
+  icon,
+  className = '',
+}: {
+  url: string;
+  me: Hex;
+  label: string;
+  variant?: 'primary' | 'secondary';
+  size?: 'sm' | 'md';
+  icon?: ReactNode;
+  className?: string;
+}) {
+  const t = useT();
+  const { state, claim } = useFaucetClaim(url, me);
   return (
     <Button
       variant={variant}
       size={size}
-      className="btn--wrap"
+      icon={icon}
+      className={`btn--wrap ${className}`}
       disabled={state !== 'idle'}
       aria-busy={state === 'claiming'}
-      onClick={() => {
-        setState('claiming');
-        claimFromFaucet(url, me)
-          .then((opId) => {
-            watchOp(opId);
-            setState('claimed');
-            toast({ tone: 'neutral', title: t.wallet.faucet.requested });
-          })
-          .catch((e: unknown) => {
-            setState('idle');
-            toast({ tone: 'warn', title: t.receive.faucetFailed, body: explainFaucetError(e) });
-          });
-      }}
+      onClick={claim}
     >
-      {state === 'claimed' ? t.wallet.faucet.claimed : label}
+      {state === 'claimed' ? t.wallet.faucet.claimed : state === 'received' ? t.wallet.faucet.received : label}
     </Button>
   );
 }

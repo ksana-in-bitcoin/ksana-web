@@ -30,6 +30,9 @@ const shell: Messages['shell'] = {
 
   top: {
     connectWallet: 'ウォレットを接続',
+    faucet: 'フォーセット',
+    faucetTitle: 'signet のフォーセットからテスト用 KSA を受け取る',
+    faucetConnect: '先にウォレットを接続してから、テスト用 KSA を受け取ってください',
     myWallet: 'マイウォレット',
     walletTitle: (account: string) => `マイウォレット · アカウント ${account}`,
     pending: (n: number) => `${n} 件のオペレーションが取り込み待ち`,

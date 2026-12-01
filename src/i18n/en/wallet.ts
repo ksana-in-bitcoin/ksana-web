@@ -199,6 +199,7 @@ const wallet: Messages['wallet'] = {
     requested: 'Requested from the faucet',
     claimHosted: 'Claim test KSA',
     claimed: 'Requested, on its way',
+    received: 'Already claimed',
     console: 'regtest console',
   },
 

@@ -21,6 +21,7 @@ import { Amount } from '../components/Values';
 import { AccountSeal, Link } from '../components/Refs';
 import { Button, useModalDialog } from '../components/ui';
 import {
+  IconDrop,
   IconClose,
   IconExternal,
   IconGrid,
@@ -50,6 +51,8 @@ import { LanguageSelect } from '../components/LanguageSelect';
 import { BUILD_COMMIT, commitUrl } from './build';
 import { fitLabels, fitTopBar } from './fit';
 import { playgroundLink } from './deployment';
+import { useFaucetClaim, useHostedFaucet } from '../pages/wallet/Faucet';
+import type { Hex } from '../chain/types';
 import { localized, t, useLocale, useT } from '../i18n';
 
 type NavKey = 'overview' | 'blocks' | 'ops' | 'verify' | 'wallet';
@@ -125,6 +128,57 @@ function ThemeToggle() {
       title={t.shell.themeNow(THEME_LABEL[theme])}
     >
       <Icon />
+    </button>
+  );
+}
+
+/**
+ * The hosted signet's faucet, always in the top bar where the page reads that network: it asks for test KSA for the connected
+ * account, or with no wallet connected takes the visitor to connect one first
+ */
+function FaucetChip() {
+  const url = useHostedFaucet();
+  const me = useMe();
+  if (!url) return null;
+  return me ? <FaucetClaimChip url={url} me={me} /> : <FaucetConnectChip />;
+}
+
+function FaucetConnectChip() {
+  const top = useT().shell.top;
+  return (
+    <a
+      href={href({ name: 'wallet' })}
+      onClick={(e) => {
+        onLinkClick(e, { name: 'wallet' });
+        toast({ tone: 'neutral', title: top.faucetConnect });
+      }}
+      className="btn btn--secondary btn--sm faucet-btn"
+      aria-label={top.faucetTitle}
+      title={top.faucetTitle}
+    >
+      <IconDrop />
+      <span className="faucet-label">{top.faucet}</span>
+    </a>
+  );
+}
+
+function FaucetClaimChip({ url, me }: { url: string; me: Hex }) {
+  const t = useT();
+  const top = t.shell.top;
+  const { state, claim } = useFaucetClaim(url, me);
+  const label = state === 'claimed' ? t.wallet.faucet.claimed : state === 'received' ? t.wallet.faucet.received : top.faucet;
+  return (
+    <button
+      type="button"
+      className="btn btn--secondary btn--sm faucet-btn"
+      onClick={claim}
+      disabled={state !== 'idle'}
+      aria-busy={state === 'claiming'}
+      aria-label={state === 'idle' ? top.faucetTitle : label}
+      title={state === 'idle' ? top.faucetTitle : label}
+    >
+      <IconDrop />
+      <span className="faucet-label">{label}</span>
     </button>
   );
 }
@@ -230,6 +284,7 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
             <LanguageSelect compact />
             <ThemeToggle />
           </span>
+          <FaucetChip />
           <WalletButton />
         </div>
       </div>

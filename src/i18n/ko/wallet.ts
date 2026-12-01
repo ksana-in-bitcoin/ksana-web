@@ -174,6 +174,7 @@ const wallet: Messages['wallet'] = {
     requested: '포싯에 요청함',
     claimHosted: '테스트 KSA 받기',
     claimed: '요청함, 입금 대기 중',
+    received: '이미 받음',
     console: 'regtest 콘솔',
   },
 

@@ -23,6 +23,9 @@ const shell: Messages['shell'] = {
 
   top: {
     connectWallet: 'Conectar billetera',
+    faucet: 'Grifo',
+    faucetTitle: 'Pedir KSA de prueba al grifo de signet',
+    faucetConnect: 'Conecta primero una billetera y luego pide KSA de prueba',
     myWallet: 'Mi billetera',
     walletTitle: (account: string) => `Mi billetera · Cuenta ${account}`,
     pending: (n: number) => (n === 1 ? '1 operación pendiente de inclusión' : `${n} operaciones pendientes de inclusión`),

@@ -28,6 +28,9 @@ const shell: Messages['shell'] = {
 
   top: {
     connectWallet: 'Connect wallet',
+    faucet: 'Faucet',
+    faucetTitle: 'Claim test KSA from the signet faucet',
+    faucetConnect: 'Connect a wallet first, then claim test KSA',
     myWallet: 'My wallet',
     walletTitle: (account: string) => `My wallet · Account ${account}`,
     pending: (n: number) => `${n} ${n === 1 ? 'operation' : 'operations'} awaiting inclusion`,

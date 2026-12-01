@@ -3196,6 +3196,17 @@ html:has(.send-sticky :focus) {
   display: inline-flex;
 }
 
+.topbar-inner[data-fold="3"] .faucet-label {
+  display: none;
+}
+
+@media (min-width: 480.02px) {
+  .topbar-inner[data-fold="3"] .faucet-btn {
+    width: 30px;
+    padding: 0;
+  }
+}
+
 .topbar-inner[data-fold="3"] :is(.connect-label, .wallet-chip .amount) {
   display: none;
 }
@@ -3240,6 +3251,16 @@ html:has(.send-sticky :focus) {
 }
 
 @media (max-width: 480px) {
+  .faucet-label {
+    display: none;
+  }
+
+  .faucet-btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+
   .connect-label,
   .theme-top {
     display: none;

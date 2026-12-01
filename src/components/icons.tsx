@@ -126,6 +126,13 @@ export const IconTopUp = (p: IconProps) => (
   </Svg>
 );
 
+/** Faucet: a drop of test KSA */
+export const IconDrop = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="M8 2.5c2.4 3 3.8 5.2 3.8 7a3.8 3.8 0 0 1-7.6 0c0-1.8 1.4-4 3.8-7z" />
+  </Svg>
+);
+
 export const IconClose = (p: IconProps) => (
   <Svg {...p}>
     <path d="m4 4 8 8M12 4l-8 8" />

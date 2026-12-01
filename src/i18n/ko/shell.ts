@@ -23,6 +23,9 @@ const shell: Messages['shell'] = {
 
   top: {
     connectWallet: '지갑 연결',
+    faucet: '파우셋',
+    faucetTitle: 'signet 파우셋에서 테스트 KSA 받기',
+    faucetConnect: '먼저 지갑을 연결한 뒤 테스트 KSA를 받으세요',
     myWallet: '내 지갑',
     walletTitle: (account: string) => `내 지갑 · 계정 ${account}`,
     pending: (n: number) => `작업 ${n}건 포함 대기`,

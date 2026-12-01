@@ -18,7 +18,7 @@ import { Table, rowOpener, type Column } from '../../components/Table';
 import { Tracker } from '../../components/Tracker';
 import { Amount, PathBadge, Sats } from '../../components/Values';
 import { Banner, Button, ButtonLink, Empty, PageHead, Section, SpecList, Tabs } from '../../components/ui';
-import { IconExternal, IconEye, IconEyeOff, IconReceive, IconRefresh, IconSend, IconSettings, IconTerminal, IconTopUp } from '../../components/icons';
+import { IconExternal, IconEye, IconDrop, IconEyeOff, IconReceive, IconRefresh, IconSend, IconSettings, IconTerminal, IconTopUp } from '../../components/icons';
 import { playgroundLink } from '../../app/deployment';
 import { useLocale, useT } from '../../i18n';
 import { FaucetButton, useHostedFaucet } from './Faucet';
@@ -195,6 +195,7 @@ function ConnectReal({ sim }: { sim: RpcChain }) {
 
 function WalletHome({ me }: { me: Hex }) {
   const sim = useChain();
+  const faucet = useHostedFaucet();
   const prefs = useWalletPrefs();
   const wallet = useConnectedWallet();
   const backlog = sim.backlogStatus();
@@ -241,6 +242,7 @@ function WalletHome({ me }: { me: Hex }) {
             <ButtonLink to={{ name: 'topup' }} icon={<IconTopUp />} className="wallet-head-btn">
               {t.topup.nav}
             </ButtonLink>
+            {faucet && <FaucetButton url={faucet} me={me} label={t.wallet.faucet.claimHosted} icon={<IconDrop />} className="wallet-head-btn" />}
             <Button
               variant="ghost"
               icon={prefs.hideBalances ? <IconEye /> : <IconEyeOff />}

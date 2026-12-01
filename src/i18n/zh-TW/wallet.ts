@@ -173,6 +173,7 @@ const wallet: Messages['wallet'] = {
     requested: '已向水龍頭申請',
     claimHosted: '領取測試 KSA',
     claimed: '已申請，等待入帳',
+    received: '已領過',
     console: 'regtest 主控台',
   },
 

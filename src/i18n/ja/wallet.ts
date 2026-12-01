@@ -178,6 +178,7 @@ const wallet: Messages['wallet'] = {
     requested: 'フォーセットに申請しました',
     claimHosted: 'テスト用 KSA を受け取る',
     claimed: '申請済み、着金待ち',
+    received: '受け取り済み',
     console: 'regtest コンソール',
   },
 

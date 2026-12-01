@@ -216,6 +216,7 @@ export default {
     /** The hosted faucet's button in the empty wallet, and its label once the faucet has answered */
     claimHosted: '领取测试 KSA',
     claimed: '已申请，等待到账',
+    received: '已领过',
     console: 'regtest 控制台',
   },
 

@@ -29,6 +29,9 @@ export default {
 
   top: {
     connectWallet: '连接钱包',
+    faucet: '水龙头',
+    faucetTitle: '从 signet 水龙头领取测试 KSA',
+    faucetConnect: '先连接钱包，再领取测试 KSA',
     myWallet: '我的钱包',
     walletTitle: (account: string) => `我的钱包 · 账户 ${account}`,
     pending: (n: number) => `${n} 笔操作等待收录`,
